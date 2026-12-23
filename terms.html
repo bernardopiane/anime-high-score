@@ -4,63 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service — Anime High Score</title>
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #0b1220; color: #c9d6e6; }
-  main { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem 4rem; line-height: 1.65; }
-  h1 { color: #e8eef7; }
-  h2 { color: #e8eef7; font-size: 1.2rem; margin-top: 2rem; }
-  a { color: #9db4cc; }
-  .updated { color: #7288a3; }
-</style>
+<meta name="description" content="Terms of Service for Anime High Score and the Anime High Score publishing tool.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="assets/icon-192.png" alt="Anime High Score icon" width="48" height="48">
+    <span>Anime High Score</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main class="legal">
   <h1>Terms of Service</h1>
   <p class="updated">Last updated: December 20, 2026</p>
 
   <h2>1. The service</h2>
-  <p>The Anime High Score publishing tool ("the Tool") is a desktop application used by
-  the Anime High Score channel owner to prepare finished short-form videos and send
-  them to the channel's own connected social media accounts as drafts for review. When
-  used with TikTok, the Tool uses TikTok Login Kit for account authorization and the
-  TikTok Content Posting API to upload a video as an inbox draft. Drafts are reviewed
-  and posted manually by the channel owner in the TikTok app; the Tool does not publish
-  posts on its own.</p>
+  <p>The Anime High Score publishing tool ("the Tool") is a desktop application used by the
+  Anime High Score channel owner to prepare finished short-form videos and send them to the
+  channel's own connected social media accounts as drafts for review. When used with TikTok,
+  the Tool uses TikTok Login Kit for account authorization and the TikTok Content Posting API
+  (scope <code>video.upload</code>) to upload a video as an inbox draft. Drafts are reviewed
+  and posted manually by the channel owner in the TikTok app; the Tool does not publish posts
+  on its own.</p>
 
   <h2>2. Your account</h2>
-  <p>Only the holder of a connected account may authorize the Tool to act on that
-  account. You are responsible for keeping your account credentials and authorization
-  tokens secure, and for all activity carried out through your authorization. You may
-  revoke the Tool's access at any time from your TikTok account settings.</p>
+  <p>Only the holder of a connected account may authorize the Tool to act on that account. You
+  are responsible for keeping your account credentials and authorization tokens secure, and for
+  all activity carried out through your authorization. You may revoke the Tool's access at any
+  time from your TikTok account settings (Settings &rarr; Security and login &rarr; Apps and websites).</p>
 
   <h2>3. Your content</h2>
-  <p>You are solely responsible for the videos you upload and for holding the rights
-  needed to post them. Content sent through the Tool must comply with the terms of the
-  platform it is sent to, including TikTok's Community Guidelines. The Tool claims no
-  rights over your content.</p>
+  <p>You are solely responsible for the videos you upload and for holding the rights needed to
+  post them. Content sent through the Tool must comply with the terms of the platform it is sent
+  to, including TikTok's Community Guidelines. The Tool claims no rights over your content.</p>
 
   <h2>4. Acceptable use</h2>
-  <p>You must not use the Tool to spam, to upload content to accounts you do not own or
-  are not authorized to manage, to infringe others' rights, or to violate any applicable
-  law or platform policy.</p>
+  <p>You must not use the Tool to spam, to upload content to accounts you do not own or are not
+  authorized to manage, to infringe others' rights, or to violate any applicable law or platform
+  policy.</p>
 
   <h2>5. No affiliation</h2>
   <p>Anime High Score is an independent creator channel. This site and the Tool are not
-  affiliated with, endorsed by, or sponsored by TikTok or any other platform mentioned.</p>
+  affiliated with, endorsed by, or sponsored by TikTok, YouTube, or any anime studio or rights
+  holder.</p>
 
   <h2>6. Availability</h2>
-  <p>The Tool and this site are provided "as is", without warranties of any kind. We may
-  change or discontinue them at any time. To the extent permitted by law, Anime High
-  Score is not liable for indirect or consequential damages arising from use of the Tool.</p>
+  <p>The Tool and this site are provided "as is", without warranties of any kind. We may change
+  or discontinue them at any time. To the extent permitted by law, Anime High Score is not liable
+  for indirect or consequential damages arising from use of the Tool.</p>
 
   <h2>7. Changes</h2>
-  <p>We may update these Terms from time to time. Updates take effect when posted on this
-  page with a revised date.</p>
+  <p>We may update these Terms from time to time. Updates take effect when posted on this page
+  with a revised date.</p>
 
   <h2>8. Contact</h2>
   <p>Questions about these Terms: <a href="mailto:animehighscore@proton.me">animehighscore@proton.me</a></p>
 
-  <p><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
+  <p><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></p>
 </main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="foot-brand">
+      <img src="assets/icon-192.png" alt="" width="40" height="40">
+      <div>Anime High Score — anime quiz and challenge videos.<br>Independent creator channel; not affiliated with TikTok or YouTube.</div>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How the tool works</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.youtube.com/@AnimeHighScore" rel="noopener">YouTube channel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Anime High Score · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div>
+</footer>
 </body>
 </html>

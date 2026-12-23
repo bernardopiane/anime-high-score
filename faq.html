@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — Anime High Score</title>
+<meta name="description" content="Frequently asked questions about Anime High Score, the channel's videos, and its TikTok publishing tool.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="assets/icon-192.png" alt="Anime High Score icon" width="48" height="48">
+    <span>Anime High Score</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" style="grid-template-columns:1fr;">
+    <div>
+      <h1>Frequently asked questions</h1>
+      <p class="lede">Everything about the channel and the Anime High Score publishing tool.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>About the tool</h2>
+    <details>
+      <summary>What is the Anime High Score publishing tool?</summary>
+      <p>A desktop application used by the channel owner to prepare finished short-form videos and send them to the channel's own TikTok account as inbox drafts. It is the desktop integration for the Anime High Score TikTok developer app.</p>
+    </details>
+    <details>
+      <summary>Does it post videos automatically?</summary>
+      <p>No. The tool only sends a draft to the account's TikTok inbox. The channel owner reviews the draft in the TikTok app, adds caption, hashtags and cover, and posts it manually.</p>
+    </details>
+    <details>
+      <summary>Which TikTok permissions does the app request?</summary>
+      <p>Only <code>user.info.basic</code> (open ID, display name, avatar — to confirm the connected account) and <code>video.upload</code> (to upload a video as a draft). It does not request <code>video.publish</code> or any analytics or list scope.</p>
+    </details>
+    <details>
+      <summary>How does it log in?</summary>
+      <p>Through TikTok Login Kit for Desktop using OAuth 2.0 with PKCE and a loopback redirect on the owner's computer (<code>http://127.0.0.1:18080/callback/</code>). The account owner sees TikTok's consent screen and approves the scopes.</p>
+    </details>
+    <details>
+      <summary>Where are tokens and videos stored?</summary>
+      <p>On the channel owner's computer only. Tokens live in a local gitignored file and are refreshed automatically; videos are read from the local release folder when an upload is explicitly started.</p>
+    </details>
+    <details>
+      <summary>Does it delete or edit posts on TikTok?</summary>
+      <p>No. It has no edit, delete or manage capabilities and never touches already-published videos.</p>
+    </details>
+    <details>
+      <summary>Can I schedule a TikTok post with it?</summary>
+      <p>No. TikTok's inbox upload flow has no publish-time parameter and the tool does not hold scheduled posts. Drafts are posted when the owner finishes them in the app.</p>
+    </details>
+
+    <h2>About the channel</h2>
+    <details>
+      <summary>What kind of videos does Anime High Score make?</summary>
+      <p>Faceless, music-first anime quiz and challenge videos: Blind Rank, Higher or Lower, Guess the Opening, Save One / Delete One, tier-list ratings and most-viewed countdowns using short clips from anime openings and endings.</p>
+    </details>
+    <details>
+      <summary>Where can I watch?</summary>
+      <p>On YouTube at <a href="https://www.youtube.com/@AnimeHighScore" rel="noopener">@AnimeHighScore</a>. Long-form videos publish Fridays and Saturdays at 3:00&nbsp;pm Pacific with a companion Short 30 minutes later; standalone Shorts publish on the other weekdays.</p>
+    </details>
+    <details>
+      <summary>How do I contact you?</summary>
+      <p>Email <a href="mailto:animehighscore@proton.me">animehighscore@proton.me</a> or use the <a href="contact.html">contact page</a>.</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="foot-brand">
+      <img src="assets/icon-192.png" alt="" width="40" height="40">
+      <div>Anime High Score — anime quiz and challenge videos.<br>Independent creator channel; not affiliated with TikTok or YouTube.</div>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How the tool works</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.youtube.com/@AnimeHighScore" rel="noopener">YouTube channel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Anime High Score · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div>
+</footer>
+</body>
+</html>

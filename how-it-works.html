@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the publishing tool works — Anime High Score</title>
+<meta name="description" content="Step-by-step look at the Anime High Score publishing tool: TikTok Login Kit authorization, selecting a video, uploading an inbox draft with the Content Posting API, and posting manually in TikTok.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="assets/icon-192.png" alt="Anime High Score icon" width="48" height="48">
+    <span>Anime High Score</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="how-it-works.html" aria-current="page">How it works</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" style="grid-template-columns:1fr;">
+    <div>
+      <h1>How the publishing tool works</h1>
+      <p class="lede">A transparent walkthrough of what the Anime High Score desktop tool does
+      with TikTok, from authorization to the draft waiting in the account's inbox.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 1 — Authorize with Login Kit (Desktop)</h2>
+    <p>The channel owner starts the tool and runs the one-time consent flow. A browser opens
+    TikTok's authorization page for the <strong>Anime High Score</strong> app, showing the exact
+    scopes requested:</p>
+    <ul>
+      <li><code>user.info.basic</code> — read the account's open ID, display name and avatar, used only to confirm the right account is connected;</li>
+      <li><code>video.upload</code> — upload content to this account as a draft to further edit and post in TikTok.</li>
+    </ul>
+    <p>The Desktop flow uses OAuth 2.0 with PKCE (S256) and a loopback redirect
+    (<code>http://127.0.0.1:18080/callback/</code>). After approval, the tool stores the access
+    and refresh tokens in a local file on the owner's computer (<code>tools/cache/tiktok/token.json</code>),
+    which is never committed to a public repository. Access tokens are refreshed automatically.</p>
+  </section>
+
+  <section>
+    <h2>Step 2 — Choose a finished video</h2>
+    <p>The owner points the tool at a finished vertical MP4 (1080×1920, H.264, AAC, 30&nbsp;fps)
+    in the channel's local release folder. Before uploading, the tool verifies:</p>
+    <ul>
+      <li>the file exists and has an accepted container (<code>.mp4</code>, <code>.mov</code> or <code>.webm</code>);</li>
+      <li>the size is under 4&nbsp;GB and the duration is under 10 minutes;</li>
+      <li>a caption block (title + hashtags) is under TikTok's 2200-character limit.</li>
+    </ul>
+    <p>A dry run is the default: it prints the upload request body and caption block without
+    making any network call. Only an explicit <code>--apply</code> performs the upload.</p>
+  </section>
+
+  <section>
+    <h2>Step 3 — Upload as an inbox draft</h2>
+    <p>With the owner's go-ahead, the tool:</p>
+    <ol>
+      <li>Calls <code>POST /v2/post/publish/inbox/video/init/</code> with <code>source_info</code> (source <code>FILE_UPLOAD</code>, video size, chunk size and chunk count).</li>
+      <li>Receives a <code>publish_id</code> and a temporary <code>upload_url</code> from TikTok.</li>
+      <li>Transfers the video bytes to that URL with ordered <code>PUT</code> requests carrying <code>Content-Range</code> (one chunk for files up to 64&nbsp;MB; 10&nbsp;MB chunks above that).</li>
+      <li>Polls <code>POST /v2/post/publish/status/fetch/</code> until TikTok reports <code>SEND_TO_USER_INBOX</code>.</li>
+      <li>Writes a local <code>tiktok_upload.json</code> record with the <code>publish_id</code>, status, file size and timestamp.</li>
+    </ol>
+    <p>The draft upload endpoint accepts no caption, privacy or cover fields — those are chosen
+    by the owner inside TikTok.</p>
+  </section>
+
+  <section>
+    <h2>Step 4 — Review and post in the TikTok app</h2>
+    <p>TikTok notifies the authorized account in its inbox. The channel owner opens the
+    notification in the TikTok app, sees the uploaded video in the editor, adds the caption,
+    hashtags and cover, and decides whether to post it. The tool is finished at step 3;
+    publication is always a deliberate manual action.</p>
+  </section>
+
+  <section>
+    <h2>What the tool does not do</h2>
+    <ul>
+      <li>It does not post directly to TikTok, and has no access to <code>video.publish</code>.</li>
+      <li>It does not schedule posts — TikTok's inbox flow has no publish-time parameter.</li>
+      <li>It does not read analytics, follower counts, other users' data or direct messages.</li>
+      <li>It does not collect, sell or share personal data; tokens and videos remain on the owner's computer and are only sent to TikTok when the owner explicitly runs an upload.</li>
+    </ul>
+    <p class="note">TikTok limits pending inbox drafts to 5 per account in any 24-hour window.
+    See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="foot-brand">
+      <img src="assets/icon-192.png" alt="" width="40" height="40">
+      <div>Anime High Score — anime quiz and challenge videos.<br>Independent creator channel; not affiliated with TikTok or YouTube.</div>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How the tool works</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.youtube.com/@AnimeHighScore" rel="noopener">YouTube channel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Anime High Score · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></div>
+</footer>
+</body>
+</html>
